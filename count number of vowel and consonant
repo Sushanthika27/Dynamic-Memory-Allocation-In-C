@@ -1,0 +1,38 @@
+#include<stdio.h>
+#include<ctype.h>
+#include<stdlib.h>
+int main()
+{
+   char *str,*p;
+   int n,i,v=0,c=0;
+   printf("Enter the number of character in a string");
+   scanf("%d",&n);
+   str=(char*)malloc(n*sizeof(char));
+   if(str==NULL)
+   {
+      printf("\nMemory not allocated");
+      exit(0);
+   }
+   printf("Enter the string");
+   getchar();
+   fgets(str,sizeof(str),stdin);
+   p=str;
+   while(*p!='\0')
+   {
+      if(isalpha(*p))
+      {
+         if(*p=='a'||*p=='e'||*p=='i'||*p=='o'||*p=='u'||*p=='A'||*p=='E'||*p=='I'||*p=='O'||*p=='U')
+         {
+            v++;
+         }
+         else
+         {
+            c++;
+         }
+      }
+   p++;
+   }
+   printf("\nvowels=%d\nconsonants=%d",v,c);
+   free(str);
+   return 0;
+}
